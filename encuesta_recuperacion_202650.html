@@ -367,20 +367,61 @@ function getSlots(){const a=[];document.querySelectorAll('.slot.sel').forEach(s=
 function getDisp(){const d=[];document.querySelectorAll('#disp .pill.sel').forEach(p=>d.push(p.textContent.trim()));return d}
 function getTrabajo(){const t=document.querySelector('#trabajo .pill.sel');return t?t.textContent.trim():'No indicado'}
 
-function enviar(){
+async function enviar(){
   const fmt=getFmt();
   const slots=getSlots();
   const st=document.getElementById('stat');
   if(!fmt){st.textContent='⚠️ Selecciona un formato primero.';st.style.color='#B45309';return}
   if(!slots.length){st.textContent='⚠️ Selecciona al menos un horario.';st.style.color='#B45309';return}
   st.style.color='#888';
-  responses.push({fmt,slots,disp:getDisp(),trabajo:getTrabajo(),coment:document.getElementById('coment').value.trim(),ts:new Date().toLocaleTimeString()});
-  const toast=document.getElementById('toast');
-  toast.style.display='block';
-  document.getElementById('stat').textContent=responses.length+' respuesta(s) registrada(s)';
-  setTimeout(()=>toast.style.display='none',3500);
-  mostrarResumen();
-  limpiar(false);
+  st.textContent='Enviando...';
+
+  const datos={
+    formato: fmt,
+    disponibilidad_general: getDisp().join(', '),
+    trabajo: getTrabajo(),
+    comentarios: document.getElementById('coment').value.trim(),
+    negociacion_30159: getSlotsMateria("30159"),
+    innovacion1_30111: getSlotsMateria("30111"),
+    innovacion2_30113: getSlotsMateria("30113"),
+    inteligencia1_30117: getSlotsMateria("30117"),
+    inteligencia2_30118: getSlotsMateria("30118"),
+    fecha: new Date().toLocaleString('es-EC')
+  };
+
+  try {
+    const res = await fetch('https://formspree.io/f/mnjrkpng', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(datos)
+    });
+    if(res.ok){
+      responses.push(datos);
+      const toast=document.getElementById('toast');
+      toast.style.display='block';
+      st.textContent=responses.length+' respuesta(s) registrada(s)';
+      setTimeout(()=>toast.style.display='none',3500);
+      mostrarResumen();
+      limpiar(false);
+    } else {
+      st.textContent='❌ Error al enviar. Intenta de nuevo.';
+      st.style.color='#B45309';
+    }
+  } catch(e){
+    st.textContent='❌ Sin conexión. Verifica tu internet.';
+    st.style.color='#B45309';
+  }
+}
+
+function getSlotsMateria(nrc){
+  const a=[];
+  document.querySelectorAll(".nbadge").forEach(b=>{
+    if(b.textContent.includes(nrc)){
+      const card=b.closest(".ccard");
+      if(card) card.querySelectorAll(".slot.sel").forEach(s=>a.push(s.textContent.trim().replace(/\s+/g," ")));
+    }
+  });
+  return a.join(", ") || "No inscrito / No seleccionó";
 }
 
 function mostrarResumen(){
