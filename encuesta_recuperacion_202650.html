@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta — Clases de Recuperación 202650</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:700px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:2rem;margin-bottom:1.25rem;border:1px solid #e8e8e5}
+.hdr-card{background:#fff;border-radius:16px;padding:2rem;margin-bottom:1.25rem;border:1px solid #e8e8e5}
+.hdr-card h1{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+.hdr-card p{font-size:14px;color:#666;line-height:1.6}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{font-size:12px;padding:4px 10px;border-radius:20px;font-weight:500}
+.b-amber{background:#FEF3C7;color:#92400E}
+.b-blue{background:#DBEAFE;color:#1E40AF}
+.b-green{background:#D1FAE5;color:#065F46}
+.section-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.section-sub{font-size:13px;color:#888;margin-bottom:14px;line-height:1.5}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1rem}
+.fmt-card{background:#fff;border:1.5px solid #e0e0dc;border-radius:12px;padding:14px;cursor:pointer;text-align:left;transition:all 0.15s;width:100%}
+.fmt-card:hover{background:#f9f9f7;border-color:#b0b0aa}
+.fmt-card.sel{background:#EFF6FF;border-color:#3B82F6}
+.fmt-icon{font-size:22px;margin-bottom:8px;display:block}
+.fmt-name{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+.fmt-card.sel .fmt-name{color:#1D4ED8}
+.fmt-desc{font-size:11px;color:#888;line-height:1.4}
+.fmt-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin-top:6px;font-weight:500}
+.tag-green{background:#D1FAE5;color:#065F46}
+.tag-amber{background:#FEF3C7;color:#92400E}
+.tag-blue{background:#DBEAFE;color:#1E40AF}
+.tag-purple{background:#EDE9FE;color:#4C1D95}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1.5px solid #e0e0dc;border-radius:20px;padding:7px 14px;font-size:13px;color:#1a1a1a;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:6px;font-family:inherit}
+.pill:hover{background:#f5f5f3;border-color:#aaa}
+.pill.sel{background:#EFF6FF;border-color:#3B82F6;color:#1D4ED8;font-weight:600}
+.day-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
+.ccard{background:#fff;border:1px solid #e8e8e5;border-radius:12px;padding:1.25rem;margin-bottom:10px}
+.ccard-hdr{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nbadge{font-size:11px;background:#f0f0ee;color:#666;padding:3px 9px;border-radius:20px}
+.slot-row{display:flex;flex-wrap:wrap;gap:7px}
+.grp-lbl{font-size:11px;color:#aaa;width:100%;margin-top:10px;margin-bottom:2px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.grp-lbl:first-child{margin-top:0}
+.slot{background:#fff;border:1.5px solid #e0e0dc;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:5px;color:#1a1a1a;font-family:inherit}
+.slot:hover{background:#f5f5f3;border-color:#aaa}
+.slot.sel{background:#EFF6FF;border-color:#3B82F6;color:#1D4ED8;font-weight:600}
+.dtag{font-size:10px;padding:1px 6px;border-radius:4px;flex-shrink:0;font-weight:600}
+.d-l{background:#D1FAE5;color:#065F46}
+.d-ma{background:#EDE9FE;color:#4C1D95}
+.d-mi{background:#FEF3C7;color:#92400E}
+.d-j{background:#FFE4E6;color:#9F1239}
+.d-v{background:#FCE7F3;color:#831843}
+.d-s{background:#DBEAFE;color:#1E40AF}
+.d-d{background:#D1FAE5;color:#065F46}
+.night-tag{background:#1E1B4B;color:#C7D2FE}
+.info-box{background:#fafaf8;border-radius:10px;padding:1rem;margin-bottom:1rem;border:1px solid #e8e8e5}
+.info-box label{font-size:13px;font-weight:600;color:#1a1a1a;display:block;margin-bottom:10px}
+.video-aviso{display:none;background:#FEF3C7;border:1px solid #F59E0B;border-radius:10px;padding:10px 14px;font-size:13px;color:#92400E;margin-bottom:1rem}
+textarea{width:100%;min-height:70px;background:#fff;border:1.5px solid #e0e0dc;border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;color:#1a1a1a;resize:vertical;margin-top:6px;outline:none}
+textarea:focus{border-color:#3B82F6}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:1rem;border-top:1px solid #e8e8e5}
+.btn{border:1.5px solid #e0e0dc;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s;background:#fff;color:#1a1a1a}
+.btn:hover{background:#f5f5f3}
+.btn.pri{background:#EFF6FF;border-color:#3B82F6;color:#1D4ED8}
+.btn.pri:hover{background:#DBEAFE}
+.stat{font-size:13px;color:#888}
+.toast{display:none;background:#D1FAE5;border:1px solid #34D399;border-radius:10px;padding:12px 16px;font-size:14px;color:#065F46;margin-top:1rem;font-weight:500}
+.divider{height:1px;background:#e8e8e5;margin:0.25rem 0 1.25rem}
+.results-card{display:none;background:#fafaf8;border-radius:16px;padding:1.5rem;margin-top:1.25rem;border:1px solid #e8e8e5}
+.results-card h2{font-size:15px;font-weight:600;margin-bottom:1rem;color:#1a1a1a}
+.rbar-wrap{flex:1;height:7px;background:#e8e8e5;border-radius:4px}
+.rbar{height:7px;border-radius:4px;transition:width 0.4s}
+.result-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.result-row span:first-child{min-width:185px;color:#1a1a1a}
+.result-row span:last-child{min-width:28px;text-align:right;font-weight:600;color:#1a1a1a}
+footer{text-align:center;font-size:12px;color:#aaa;margin-top:2rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr-card">
+    <h1>📋 Recuperación de clases — Semestre 202650</h1>
+    <p>Durante el período <strong>19 de julio al 2 de agosto</strong> estaré en estancia doctoral. Necesito recuperar <strong>8 horas por materia</strong>. Tu opinión define cómo y cuándo lo hacemos. La encuesta toma menos de 3 minutos.</p>
+    <div class="badge-row">
+      <span class="badge b-amber">⏱ 8h por recuperar</span>
+      <span class="badge b-blue">📅 Jul 19 – Ago 2</span>
+      <span class="badge b-green">✅ Anónimo</span>
+    </div>
+  </div>
+
+  <!-- FORMATO -->
+  <div class="card">
+    <div class="section-title">🗂 ¿Cómo prefieres organizar las 8 horas?</div>
+    <p class="section-sub">Todas las opciones cubren las mismas 8 horas. Elige la que mejor encaja con tu vida.</p>
+    <div class="fmt-grid" id="fmt-grid">
+      <button type="button" class="fmt-card" onclick="selFmt(this,'4x2')">
+        <span class="fmt-icon">📆</span>
+        <div class="fmt-name">4 sesiones de 2h</div>
+        <div class="fmt-desc">Una sesión por semana, distribuida entre semana o fin de semana.</div>
+        <span class="fmt-tag tag-green">Más flexible</span>
+      </button>
+      <button type="button" class="fmt-card" onclick="selFmt(this,'jornada')">
+        <span class="fmt-icon">🌅</span>
+        <div class="fmt-name">Jornada intensiva</div>
+        <div class="fmt-desc">6h presencial + 2h video en un solo sábado o domingo.</div>
+        <span class="fmt-tag tag-amber">Propuesta estudiantil</span>
+      </button>
+      <button type="button" class="fmt-card" onclick="selFmt(this,'2x4')">
+        <span class="fmt-icon">📅</span>
+        <div class="fmt-name">2 sesiones de 4h</div>
+        <div class="fmt-desc">Dos bloques largos en fin de semana (mañana o tarde completos).</div>
+        <span class="fmt-tag tag-blue">Equilibrado</span>
+      </button>
+      <button type="button" class="fmt-card" onclick="selFmt(this,'mixto')">
+        <span class="fmt-icon">🎛</span>
+        <div class="fmt-name">Mixto presencial + video</div>
+        <div class="fmt-desc">4h presencial + 4h video a tu ritmo antes de la fecha límite.</div>
+        <span class="fmt-tag tag-purple">Más autónomo</span>
+      </button>
+    </div>
+    <div class="video-aviso" id="video-aviso">
+      ℹ️ Las horas de video incluyen una actividad entregable para acreditar su revisión.
+    </div>
+  </div>
+
+  <!-- DISPONIBILIDAD GENERAL -->
+  <div class="card">
+    <div class="section-title">🕐 Disponibilidad general</div>
+    <p class="section-sub">Selecciona todos los bloques en que normalmente estás libre.</p>
+    <div class="pill-row" id="disp">
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#6EE7B7"></span>Lun–Vie mañana (8–12)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#6EE7B7"></span>Lun–Vie tarde (12–17)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#6EE7B7"></span>Lun–Vie noche (17–21)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#93C5FD"></span>Sáb mañana (8–12)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#93C5FD"></span>Sáb tarde (13–18)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#93C5FD"></span>Sáb noche (18–22)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#86EFAC"></span>Dom mañana (8–12)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#86EFAC"></span>Dom tarde (13–18)</button>
+      <button type="button" class="pill" onclick="tgl(this)"><span class="day-dot" style="background:#86EFAC"></span>Dom noche (18–22)</button>
+      <button type="button" class="pill" onclick="tgl(this)">Solo fines de semana</button>
+    </div>
+  </div>
+
+  <!-- MATERIAS -->
+  <div class="card">
+    <div class="section-title">📚 Horarios específicos por materia</div>
+    <p class="section-sub">Marca <strong>solo las materias en que estás inscrito</strong> y los horarios que te funcionan para recuperación. Los fines de semana incluyen tarde y noche hasta las 22h.</p>
+
+    <!-- M1 -->
+    <div class="ccard">
+      <div class="ccard-hdr">🌐 Técnica de negociación y comercialización int. <span class="nbadge">B216 · NRC 30159</span></div>
+      <div class="slot-row">
+        <div class="grp-lbl">Entre semana — horas huecas</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-l">Lun</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-v">Vie</span>17-19</button>
+        <div class="grp-lbl">Sábado</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-10</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>10-12</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-14 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>13-15</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>20-22</button>
+        <div class="grp-lbl">Domingo</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-11</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>11-13</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-15 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-16</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>16-18</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>18-20</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>20-22</button>
+        <button type="button" class="slot" onclick="tgl(this)">❌ No soy de esta materia</button>
+      </div>
+    </div>
+
+    <!-- M2 -->
+    <div class="ccard">
+      <div class="ccard-hdr">📈 Innovación mercados y desarrollo 1 <span class="nbadge">B316 · NRC 30111</span></div>
+      <div class="slot-row">
+        <div class="grp-lbl">Entre semana — horas huecas</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-ma">Mar</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-mi">Mié</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-j">Jue</span>21+</button>
+        <div class="grp-lbl">Sábado</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-10</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>10-12</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-14 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>13-15</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>20-22</button>
+        <div class="grp-lbl">Domingo</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-11</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>11-13</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-15 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-16</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>16-18</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>18-20</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>20-22</button>
+        <button type="button" class="slot" onclick="tgl(this)">❌ No soy de esta materia</button>
+      </div>
+    </div>
+
+    <!-- M3 -->
+    <div class="ccard">
+      <div class="ccard-hdr">📈 Innovación mercados y desarrollo 2 <span class="nbadge">A302 · NRC 30113</span></div>
+      <div class="slot-row">
+        <div class="grp-lbl">Entre semana — horas huecas</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-l">Lun</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-ma">Mar</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-j">Jue</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-v">Vie</span>15-17</button>
+        <div class="grp-lbl">Sábado</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-10</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>10-12</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-14 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>13-15</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>20-22</button>
+        <div class="grp-lbl">Domingo</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-11</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>11-13</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-15 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-16</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>16-18</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>18-20</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>20-22</button>
+        <button type="button" class="slot" onclick="tgl(this)">❌ No soy de esta materia</button>
+      </div>
+    </div>
+
+    <!-- M4 -->
+    <div class="ccard">
+      <div class="ccard-hdr">📊 Inteligencia de negocios internacionales 1 <span class="nbadge">A306 · NRC 30117</span></div>
+      <div class="slot-row">
+        <div class="grp-lbl">Entre semana — horas huecas</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-l">Lun</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-mi">Mié</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-v">Vie</span>15-17</button>
+        <div class="grp-lbl">Sábado</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-10</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>10-12</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-14 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>13-15</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>20-22</button>
+        <div class="grp-lbl">Domingo</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-11</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>11-13</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-15 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-16</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>16-18</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>18-20</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>20-22</button>
+        <button type="button" class="slot" onclick="tgl(this)">❌ No soy de esta materia</button>
+      </div>
+    </div>
+
+    <!-- M5 -->
+    <div class="ccard">
+      <div class="ccard-hdr">📊 Inteligencia de negocios internacionales 2 <span class="nbadge">B112 · NRC 30118</span></div>
+      <div class="slot-row">
+        <div class="grp-lbl">Entre semana — horas huecas</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-l">Lun</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-ma">Mar</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-j">Jue</span>15-17</button>
+        <div class="grp-lbl">Sábado</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-10</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>10-12</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>8-14 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>13-15</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>15-17</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>17-19</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s">Sáb</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>19-21</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-s night-tag">Sáb</span>20-22</button>
+        <div class="grp-lbl">Domingo</div>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-11</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>11-13</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>9-15 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-16</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>16-18</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d">Dom</span>14-20 (jornada)</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>18-20</button>
+        <button type="button" class="slot" onclick="tgl(this)"><span class="dtag d-d night-tag">Dom</span>20-22</button>
+        <button type="button" class="slot" onclick="tgl(this)">❌ No soy de esta materia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRABAJO -->
+  <div class="card">
+    <div class="info-box">
+      <label>💼 ¿Trabajas actualmente?</label>
+      <div class="pill-row" id="trabajo">
+        <button type="button" class="pill" onclick="excl(this,'trabajo')">No trabajo</button>
+        <button type="button" class="pill" onclick="excl(this,'trabajo')">Turno mañana</button>
+        <button type="button" class="pill" onclick="excl(this,'trabajo')">Turno tarde/noche</button>
+        <button type="button" class="pill" onclick="excl(this,'trabajo')">Turno completo</button>
+        <button type="button" class="pill" onclick="excl(this,'trabajo')">Trabajo fines de semana</button>
+      </div>
+    </div>
+    <div class="info-box" style="margin-bottom:0">
+      <label>💬 Comentarios u otras limitaciones (opcional)</label>
+      <textarea id="coment" placeholder="Ej: los domingos en la noche no puedo, prefiero bloques de mañana, tengo otra materia los sábados..."></textarea>
+    </div>
+  </div>
+
+  <!-- ENVIAR -->
+  <div class="card">
+    <div class="foot">
+      <button type="button" class="btn pri" onclick="enviar()">✉️ Enviar respuesta</button>
+      <button type="button" class="btn" onclick="limpiar()">🔄 Limpiar</button>
+      <span class="stat" id="stat"></span>
+    </div>
+    <div class="toast" id="toast">✅ ¡Respuesta registrada! Gracias por completar la encuesta.</div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="results-card" id="resumen">
+    <h2>📊 Resultados acumulados (esta sesión)</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:1rem">Nota: los resultados se acumulan mientras la página está abierta. Para consolidar respuestas de todos los estudiantes, usa Google Forms o un servidor.</p>
+    <div style="font-size:13px;font-weight:600;color:#666;margin-bottom:8px">Formato preferido</div>
+    <div id="fmt-results"></div>
+    <div style="font-size:13px;font-weight:600;color:#666;margin:14px 0 8px">Horarios más solicitados</div>
+    <div id="slot-results"></div>
+    <div id="total-badge" style="margin-top:14px;font-size:12px;color:#aaa"></div>
+  </div>
+
+  <footer>Encuesta generada para el semestre 202650 · Uso interno</footer>
+</div>
+
+<script>
+const responses=[];
+const fmtLabels={'4x2':'4 sesiones de 2h','jornada':'Jornada intensiva (1 día)','2x4':'2 sesiones de 4h','mixto':'Mixto presencial + video'};
+
+function selFmt(el,val){
+  document.querySelectorAll('.fmt-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  el.dataset.val=val;
+  document.getElementById('video-aviso').style.display=(val==='jornada'||val==='mixto')?'block':'none';
+}
+function tgl(el){el.classList.toggle('sel')}
+function excl(el,grp){
+  document.querySelectorAll('#'+grp+' .pill').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function getFmt(){const c=document.querySelector('.fmt-card.sel');return c?c.dataset.val:null}
+function getSlots(){const a=[];document.querySelectorAll('.slot.sel').forEach(s=>a.push(s.textContent.trim().replace(/\s+/g,' ')));return a}
+function getDisp(){const d=[];document.querySelectorAll('#disp .pill.sel').forEach(p=>d.push(p.textContent.trim()));return d}
+function getTrabajo(){const t=document.querySelector('#trabajo .pill.sel');return t?t.textContent.trim():'No indicado'}
+
+function enviar(){
+  const fmt=getFmt();
+  const slots=getSlots();
+  const st=document.getElementById('stat');
+  if(!fmt){st.textContent='⚠️ Selecciona un formato primero.';st.style.color='#B45309';return}
+  if(!slots.length){st.textContent='⚠️ Selecciona al menos un horario.';st.style.color='#B45309';return}
+  st.style.color='#888';
+  responses.push({fmt,slots,disp:getDisp(),trabajo:getTrabajo(),coment:document.getElementById('coment').value.trim(),ts:new Date().toLocaleTimeString()});
+  const toast=document.getElementById('toast');
+  toast.style.display='block';
+  document.getElementById('stat').textContent=responses.length+' respuesta(s) registrada(s)';
+  setTimeout(()=>toast.style.display='none',3500);
+  mostrarResumen();
+  limpiar(false);
+}
+
+function mostrarResumen(){
+  const fC={},sC={},total=responses.length;
+  responses.forEach(r=>{
+    fC[r.fmt]=(fC[r.fmt]||0)+1;
+    r.slots.forEach(s=>{sC[s]=(sC[s]||0)+1});
+  });
+  let fH='';
+  Object.entries(fC).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
+    const pct=Math.round((v/total)*100);
+    fH+=`<div class="result-row"><span>${fmtLabels[k]||k}</span><div class="rbar-wrap"><div class="rbar" style="width:${pct}%;background:#3B82F6"></div></div><span>${v}</span></div>`;
+  });
+  const maxS=Math.max(...Object.values(sC),1);
+  let sH='';
+  Object.entries(sC).sort((a,b)=>b[1]-a[1]).slice(0,10).forEach(([k,v])=>{
+    const pct=Math.round((v/maxS)*100);
+    sH+=`<div class="result-row"><span>${k}</span><div class="rbar-wrap"><div class="rbar" style="width:${pct}%;background:#10B981"></div></div><span>${v}</span></div>`;
+  });
+  document.getElementById('fmt-results').innerHTML=fH;
+  document.getElementById('slot-results').innerHTML=sH;
+  document.getElementById('total-badge').textContent=total+' respuesta(s) registrada(s) en esta sesión';
+  document.getElementById('resumen').style.display='block';
+}
+
+function limpiar(full=true){
+  document.querySelectorAll('.fmt-card.sel').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.slot.sel,.pill.sel').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('video-aviso').style.display='none';
+  if(full){document.getElementById('coment').value='';document.getElementById('stat').textContent=''}
+  else document.getElementById('coment').value='';
+}
+</script>
+</body>
+</html>
